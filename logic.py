@@ -10,5 +10,18 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.submit_button.clicked.connect(lambda: self.submit())
     def clear(self):
         pass
+        '''
+        needs to clear the voter id box.
+        needs to clear all text from bottom of screen.
+        needs to unselect radio button.
+        '''
     def submit(self):
         pass
+        '''
+        needs to get voter id.
+        needs to get candidate option.
+        save in csv file.
+        not save if voter id is not digits, already in csv file, or candidate has not been chosen.
+        if successful, display vote was submitted successfully.
+        if unsuccessful, display vote was not submitted successfully (id, candidate).
+        '''
