@@ -1,5 +1,9 @@
-import logic
+from logic import *
+
 def main():
-    pass
-if '__name__' == "__main__":
+    application = QApplication([])
+    window = Logic()
+    window.show()
+    application.exec()
+if __name__ == "__main__":
     main()
