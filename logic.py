@@ -10,9 +10,12 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.submit_button.clicked.connect(lambda: self.submit())
         self.results_button.clicked.connect(lambda: self.results())
     def clear(self):
-        pass
+        self.vote_id_input.clear()
+        self.text_options.setCurrentWidget(self.page_1)
+        self.white_button.setChecked(False)
+        self.jackman_button.setChecked(False)
+        self.grace_button.setChecked(False)
         '''
-        needs to clear the voter id box.
         needs to clear all text from bottom of screen.
         needs to unselect radio button.
         '''
