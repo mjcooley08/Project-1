@@ -61,6 +61,7 @@ class Ui_MainWindow(object):
         self.white_button.setObjectName("white_button")
         self.candidate_options = QtWidgets.QButtonGroup(MainWindow)
         self.candidate_options.setObjectName("candidate_options")
+        self.candidate_options.setExclusive(False)
         self.candidate_options.addButton(self.white_button)
         self.jackman_button = QtWidgets.QRadioButton(parent=self.centralwidget)
         self.jackman_button.setGeometry(QtCore.QRect(20, 240, 161, 40))
