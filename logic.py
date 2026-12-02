@@ -8,6 +8,7 @@ class Logic(QMainWindow, Ui_MainWindow):
 
         self.clear_button.clicked.connect(lambda: self.clear())
         self.submit_button.clicked.connect(lambda: self.submit())
+        self.results_button.clicked.connect(lambda: self.results())
     def clear(self):
         pass
         '''
@@ -24,4 +25,11 @@ class Logic(QMainWindow, Ui_MainWindow):
         not save if voter id is not digits, already in csv file, or candidate has not been chosen.
         if successful, display vote was submitted successfully.
         if unsuccessful, display vote was not submitted successfully (id, candidate).
+        '''
+    def results(self):
+        pass
+        '''
+        switch to result text.
+        show votes for each candidate.
+        tell user what candidate won (one with most votes).
         '''
