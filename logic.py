@@ -5,7 +5,9 @@ class Logic(QMainWindow, Ui_MainWindow):
     def __init__(self):
         super().__init__()
         self.setupUi(self)
-
+        self.white_votes = 0
+        self.jackman_votes = 0
+        self.grace_votes = 0
         self.clear_button.clicked.connect(lambda: self.clear())
         self.submit_button.clicked.connect(lambda: self.submit())
         self.results_button.clicked.connect(lambda: self.results())
@@ -15,11 +17,31 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.white_button.setChecked(False)
         self.jackman_button.setChecked(False)
         self.grace_button.setChecked(False)
-        '''
-        needs to clear all text from bottom of screen.
-        '''
     def submit(self):
-        pass
+        voter_id = self.vote_id_input
+        # if voter_id.isAlpha():
+        #     self.text_options.setCurrentWidget(self.page_2)
+        if self.white_button.isChecked():
+            self.white_votes = self.white_votes + 1
+        elif self.jackman_button.isChecked():
+            self.jackman_votes = self.jackman_votes + 1
+        elif self.grace_button.isChecked():
+            self.grace_votes = self.grace_votes + 1
+        else:
+            self.text_options.setCurrentWidget(self.page_3)
+        if self.grace_button.isChecked() and self.jackman_button.isChecked():
+            self.text_options.setCurrentWidget(self.page_4)
+            self.grace_button.setChecked(False)
+            self.jackman_button.setChecked(False)
+            self.white_button.setChecked(False)
+        elif self.grace_button.isChecked() and self.white_button.isChecked():
+            self.text_options.setCurrentWidget(self.page_4)
+            self.grace_button.setChecked(False)
+            self.white_button.setChecked(False)
+        if self.white_button.isChecked() and self.jackman_button.isChecked():
+            self.text_options.setCurrentWidget(self.page_4)
+            self.jackman_button.setChecked(False)
+            self.white_button.setChecked(False)
         '''
         needs to get voter id.
         needs to get candidate option.
