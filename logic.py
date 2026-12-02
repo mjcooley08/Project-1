@@ -18,9 +18,9 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.jackman_button.setChecked(False)
         self.grace_button.setChecked(False)
     def submit(self):
-        voter_id = self.vote_id_input
-        # if voter_id.isAlpha():
-        #     self.text_options.setCurrentWidget(self.page_2)
+        voter_id = self.vote_id_input.text()
+        if voter_id.isdigit() == False:
+            self.text_options.setCurrentWidget(self.page_2)
         if self.white_button.isChecked():
             self.white_votes = self.white_votes + 1
         elif self.jackman_button.isChecked():
