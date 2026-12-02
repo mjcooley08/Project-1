@@ -17,7 +17,6 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.grace_button.setChecked(False)
         '''
         needs to clear all text from bottom of screen.
-        needs to unselect radio button.
         '''
     def submit(self):
         pass
@@ -25,7 +24,8 @@ class Logic(QMainWindow, Ui_MainWindow):
         needs to get voter id.
         needs to get candidate option.
         save in csv file.
-        not save if voter id is not digits, already in csv file, or candidate has not been chosen.
+        not save if voter id is not digits, already in csv file, or candidate has not been chosen
+        or multiple candidates chosen.
         if successful, display vote was submitted successfully.
         if unsuccessful, display vote was not submitted successfully (id, candidate).
         '''
