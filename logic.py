@@ -62,9 +62,11 @@ class Logic(QMainWindow, Ui_MainWindow):
                     self.text_options.setCurrentWidget(self.page_5)
                 else:
                     self.text_options.setCurrentWidget(self.page_3)
-        csv_writer = csv.writer(voter_id_file, 'a')
-        csv_writer.writerow([voter_id])
         voter_id_file.close()
+        write_voter_id = open('voter.csv', 'a', newline='')
+        csv_writer = csv.writer(write_voter_id)
+        csv_writer.writerow([voter_id])
+        write_voter_id.close()
         '''
         needs to get voter id. done
         needs to get candidate option. done
