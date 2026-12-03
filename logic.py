@@ -3,7 +3,12 @@ from vote_gui import *
 import csv
 
 class Logic(QMainWindow, Ui_MainWindow):
-    def __init__(self):
+    def __init__(self) -> None:
+        """
+        This defines the basic values and sets up the UI.
+        It sets the default vote values to 0.
+        It connects the clear, submit, and results button to their respective methods.
+        """
         super().__init__()
         self.setupUi(self)
         self.white_votes = 0
@@ -84,8 +89,3 @@ class Logic(QMainWindow, Ui_MainWindow):
             f'{winner} is the winner!'
         )
         self.text_options.setCurrentWidget(self.page_6)
-        '''
-        show votes for each candidate.
-        tell user what candidate won (one with most votes).
-        should say no one won if there is a tie. 
-        '''
