@@ -1,5 +1,6 @@
 from PyQt6.QtWidgets import *
 from vote_gui import *
+import csv
 
 class Logic(QMainWindow, Ui_MainWindow):
     def __init__(self):
@@ -43,11 +44,11 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.jackman_button.setChecked(False)
             self.white_button.setChecked(False)
         '''
-        needs to get voter id.
-        needs to get candidate option.
+        needs to get voter id. done
+        needs to get candidate option. done
         save in csv file.
         not save if voter id is not digits, already in csv file, or candidate has not been chosen
-        or multiple candidates chosen.
+        or multiple candidates chosen. still need to figure out csv file.
         if successful, display vote was submitted successfully.
         if unsuccessful, display vote was not submitted successfully (id, candidate).
         '''
