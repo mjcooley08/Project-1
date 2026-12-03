@@ -31,10 +31,13 @@ class Logic(QMainWindow, Ui_MainWindow):
             csv_writer.writerow([voter_id])
             if self.white_button.isChecked():
                 self.white_votes = self.white_votes + 1
+                self.text_options.setCurrentWidget(self.page_5)
             elif self.jackman_button.isChecked():
                 self.jackman_votes = self.jackman_votes + 1
+                self.text_options.setCurrentWidget(self.page_5)
             elif self.grace_button.isChecked():
                 self.grace_votes = self.grace_votes + 1
+                self.text_options.setCurrentWidget(self.page_5)
             else:
                 self.text_options.setCurrentWidget(self.page_3)
             if self.grace_button.isChecked() and self.jackman_button.isChecked():
@@ -54,9 +57,9 @@ class Logic(QMainWindow, Ui_MainWindow):
         '''
         needs to get voter id. done
         needs to get candidate option. done
-        save in csv file.
+        save in csv file. done
         not save if voter id is not digits, already in csv file, or candidate has not been chosen
-        or multiple candidates chosen. still need to figure out csv file.
+        or multiple candidates chosen. 
         if successful, display vote was submitted successfully.
         if unsuccessful, display vote was not submitted successfully (id, candidate).
         '''
