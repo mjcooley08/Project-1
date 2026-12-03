@@ -27,7 +27,13 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.white_button.setChecked(False)
         self.jackman_button.setChecked(False)
         self.grace_button.setChecked(False)
-    def submit(self):
+    def submit(self) -> None:
+        """
+        This method gets the voter_id and adds a vote to a candidate if the input is correct.
+        If the voter_id is not a digit, or has already been used, it gives an error.
+        If no candidate has been selected, or multiple have been selected, it gives an error message.
+        If the voter_id is correct and one candidate has been selected, it saves the voter_id to a csv file and counts the vote.
+        """
         voter_id = self.vote_id_input.text().strip()
         if voter_id.isdigit() == False:
             self.text_options.setCurrentWidget(self.page_2)
