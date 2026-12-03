@@ -24,27 +24,32 @@ class Logic(QMainWindow, Ui_MainWindow):
         csv_writer = csv.writer(voter_id_file, 'a')
         if voter_id.isdigit() == False:
             self.text_options.setCurrentWidget(self.page_2)
-        if self.white_button.isChecked():
-            self.white_votes = self.white_votes + 1
-        elif self.jackman_button.isChecked():
-            self.jackman_votes = self.jackman_votes + 1
-        elif self.grace_button.isChecked():
-            self.grace_votes = self.grace_votes + 1
+        for row in voter_id_file:
+            if voter_id in row:
+                self.text_options.setCurrentWidget(self.page_2)
         else:
-            self.text_options.setCurrentWidget(self.page_3)
-        if self.grace_button.isChecked() and self.jackman_button.isChecked():
-            self.text_options.setCurrentWidget(self.page_4)
-            self.grace_button.setChecked(False)
-            self.jackman_button.setChecked(False)
-            self.white_button.setChecked(False)
-        elif self.grace_button.isChecked() and self.white_button.isChecked():
-            self.text_options.setCurrentWidget(self.page_4)
-            self.grace_button.setChecked(False)
-            self.white_button.setChecked(False)
-        if self.white_button.isChecked() and self.jackman_button.isChecked():
-            self.text_options.setCurrentWidget(self.page_4)
-            self.jackman_button.setChecked(False)
-            self.white_button.setChecked(False)
+            csv_writer.writerow([voter_id])
+            if self.white_button.isChecked():
+                self.white_votes = self.white_votes + 1
+            elif self.jackman_button.isChecked():
+                self.jackman_votes = self.jackman_votes + 1
+            elif self.grace_button.isChecked():
+                self.grace_votes = self.grace_votes + 1
+            else:
+                self.text_options.setCurrentWidget(self.page_3)
+            if self.grace_button.isChecked() and self.jackman_button.isChecked():
+                self.text_options.setCurrentWidget(self.page_4)
+                self.grace_button.setChecked(False)
+                self.jackman_button.setChecked(False)
+                self.white_button.setChecked(False)
+            elif self.grace_button.isChecked() and self.white_button.isChecked():
+                self.text_options.setCurrentWidget(self.page_4)
+                self.grace_button.setChecked(False)
+                self.white_button.setChecked(False)
+            if self.white_button.isChecked() and self.jackman_button.isChecked():
+                self.text_options.setCurrentWidget(self.page_4)
+                self.jackman_button.setChecked(False)
+                self.white_button.setChecked(False)
         voter_id_file.close()
         '''
         needs to get voter id. done
