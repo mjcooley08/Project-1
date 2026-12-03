@@ -82,7 +82,11 @@ class Logic(QMainWindow, Ui_MainWindow):
         csv_writer.writerow([voter_id])
         write_voter_id.close()
         self.text_options.setCurrentWidget(self.page_5)
-    def results(self):
+    def results(self) -> None:
+        """
+        This method shows how many votes each candidate has, and shows the candidate with the most votes.
+        If there is a tie, no one wins.
+        """
         if self.white_votes > self.jackman_votes and self.white_votes > self.grace_votes:
             winner = 'Betty White'
         elif self.jackman_votes > self.white_votes and self.jackman_votes > self.grace_votes:
