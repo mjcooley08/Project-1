@@ -103,3 +103,4 @@ class Logic(QMainWindow, Ui_MainWindow):
             f'{winner} is the winner!'
         )
         self.text_options.setCurrentWidget(self.page_6)
+        #TODO Inheritance, exception handling/data validation, and data hiding.
