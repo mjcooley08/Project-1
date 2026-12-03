@@ -66,7 +66,23 @@ class Logic(QMainWindow, Ui_MainWindow):
         write_voter_id.close()
         self.text_options.setCurrentWidget(self.page_5)
     def results(self):
-        pass
+        winner = 'No one'
+        if self.white_votes > self.jackman_votes:
+            winner = 'Betty White'
+        elif self.jackman_votes > self.white_votes:
+            winner = 'Huge Jackman'
+        elif self.grace_votes > self.white_votes:
+            winner = 'McKenna Grace'
+        elif self.grace_votes > self.jackman_votes:
+            winner = 'McKenna Grace'
+        self.results_text.setText(
+            f'RESULTS:\n'
+            f'Betty White Votes: {self.white_votes}\n'
+            f'Hugh Jackman Votes: {self.jackman_votes}\n'
+            f'McKenna Grace Votes: {self.grace_votes}\n'
+            f'{winner} is the winner!'
+        )
+        self.text_options.setCurrentWidget(self.page_6)
         '''
         switch to result text.
         show votes for each candidate.
