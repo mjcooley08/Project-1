@@ -17,7 +17,11 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.clear_button.clicked.connect(lambda: self.clear())
         self.submit_button.clicked.connect(lambda: self.submit())
         self.results_button.clicked.connect(lambda: self.results())
-    def clear(self):
+    def clear(self) -> None:
+        """
+        This clears all fields.
+        It deselects all radio buttons, clears the text field, and clears all text from the bottom of the screen.
+        """
         self.vote_id_input.clear()
         self.text_options.setCurrentWidget(self.page_1)
         self.white_button.setChecked(False)
