@@ -20,6 +20,8 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.grace_button.setChecked(False)
     def submit(self):
         voter_id = self.vote_id_input.text()
+        voter_id_file = (open('voter_csv', 'a'))
+        csv_writer = csv.writer(voter_id_file, 'a')
         if voter_id.isdigit() == False:
             self.text_options.setCurrentWidget(self.page_2)
         if self.white_button.isChecked():
@@ -43,6 +45,7 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.text_options.setCurrentWidget(self.page_4)
             self.jackman_button.setChecked(False)
             self.white_button.setChecked(False)
+        voter_id_file.close()
         '''
         needs to get voter id. done
         needs to get candidate option. done
