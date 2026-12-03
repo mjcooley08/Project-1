@@ -66,15 +66,14 @@ class Logic(QMainWindow, Ui_MainWindow):
         write_voter_id.close()
         self.text_options.setCurrentWidget(self.page_5)
     def results(self):
-        winner = 'No one'
-        if self.white_votes > self.jackman_votes:
+        if self.white_votes > self.jackman_votes and self.white_votes > self.grace_votes:
             winner = 'Betty White'
-        elif self.jackman_votes > self.white_votes:
-            winner = 'Huge Jackman'
-        elif self.grace_votes > self.white_votes:
+        elif self.jackman_votes > self.white_votes and self.jackman_votes > self.grace_votes:
+            winner = 'Hugh Jackman'
+        elif self.grace_votes > self.white_votes and self.grace_votes > self.jackman_votes:
             winner = 'McKenna Grace'
-        elif self.grace_votes > self.jackman_votes:
-            winner = 'McKenna Grace'
+        else:
+            winner = 'No one'
         self.results_text.setText(
             f'RESULTS:\n'
             f'Betty White Votes: {self.white_votes}\n'
@@ -84,7 +83,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         )
         self.text_options.setCurrentWidget(self.page_6)
         '''
-        switch to result text.
         show votes for each candidate.
         tell user what candidate won (one with most votes).
+        should say no one won if there is a tie. 
         '''
