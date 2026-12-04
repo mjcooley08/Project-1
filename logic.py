@@ -11,9 +11,9 @@ class Logic(QMainWindow, Ui_MainWindow):
         """
         super().__init__()
         self.setupUi(self)
-        self.white_votes = 0
-        self.jackman_votes = 0
-        self.grace_votes = 0
+        self.__white_votes = 0
+        self.__jackman_votes = 0
+        self.__grace_votes = 0
         self.clear_button.clicked.connect(lambda: self.clear())
         self.submit_button.clicked.connect(lambda: self.submit())
         self.results_button.clicked.connect(lambda: self.results())
@@ -66,14 +66,11 @@ class Logic(QMainWindow, Ui_MainWindow):
             voter_id_file.close()
             return
         if self.white_button.isChecked():
-            self.white_votes = self.white_votes + 1
-            print(self.white_votes)
+            self.__white_votes = self.__white_votes + 1
         elif self.jackman_button.isChecked():
-            self.jackman_votes = self.jackman_votes + 1
-            print(self.jackman_votes)
+            self.__jackman_votes = self.__jackman_votes + 1
         elif self.grace_button.isChecked():
-            self.grace_votes = self.grace_votes + 1
-            print(self.jackman_votes)
+            self.__grace_votes = self.__grace_votes + 1
         else:
             self.text_options.setCurrentWidget(self.page_3)
             return
@@ -87,20 +84,20 @@ class Logic(QMainWindow, Ui_MainWindow):
         This method shows how many votes each candidate has, and shows the candidate with the most votes.
         If there is a tie, no one wins.
         """
-        if self.white_votes > self.jackman_votes and self.white_votes > self.grace_votes:
+        if self.__white_votes > self.__jackman_votes and self.__white_votes > self.__grace_votes:
             winner = 'Betty White'
-        elif self.jackman_votes > self.white_votes and self.jackman_votes > self.grace_votes:
+        elif self.__jackman_votes > self.__white_votes and self.__jackman_votes > self.__grace_votes:
             winner = 'Hugh Jackman'
-        elif self.grace_votes > self.white_votes and self.grace_votes > self.jackman_votes:
+        elif self.__grace_votes > self.__white_votes and self.__grace_votes > self.__jackman_votes:
             winner = 'McKenna Grace'
         else:
             winner = 'No one'
         self.results_text.setText(
             f'RESULTS:\n'
-            f'Betty White Votes: {self.white_votes}\n'
-            f'Hugh Jackman Votes: {self.jackman_votes}\n'
-            f'McKenna Grace Votes: {self.grace_votes}\n'
+            f'Betty White Votes: {self.__white_votes}\n'
+            f'Hugh Jackman Votes: {self.__jackman_votes}\n'
+            f'McKenna Grace Votes: {self.__grace_votes}\n'
             f'{winner} is the winner!'
         )
         self.text_options.setCurrentWidget(self.page_6)
-        #TODO Inheritance, exception handling/data validation, and data hiding.
+        #TODO Inheritance
