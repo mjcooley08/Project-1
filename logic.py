@@ -35,7 +35,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         If the voter_id is correct and one candidate has been selected, it saves the voter_id to a csv file and counts the vote.
         """
         voter_id = self.vote_id_input.text().strip()
-        if voter_id.isdigit() == False:
+        if voter_id.isdigit() == False or len(voter_id) != 9:
             self.text_options.setCurrentWidget(self.page_2)
             return
         voter_id_file = (open('voter.csv', 'r', newline=''))
