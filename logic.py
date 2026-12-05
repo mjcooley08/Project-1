@@ -30,7 +30,7 @@ class Logic(QMainWindow, Ui_MainWindow):
     def submit(self) -> None:
         """
         This method gets the voter_id and adds a vote to a candidate if the input is correct.
-        If the voter_id is not a digit, or has already been used, it gives an error.
+        If the voter_id is not a digit, has already been used, or not 9 digits, it gives an error.
         If no candidate has been selected, or multiple have been selected, it gives an error message.
         If the voter_id is correct and one candidate has been selected, it saves the voter_id to a csv file and counts the vote.
         """
