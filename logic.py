@@ -43,7 +43,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         for row in csv_reader:
             if voter_id in row:
                 voter_id_file.close()
-                self.text_options.setCurrentWidget(self.page_2)
+                self.text_options.setCurrentWidget(self.page_7)
                 return
         voter_id_file.close()
         if self.grace_button.isChecked() and self.jackman_button.isChecked():
